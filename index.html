@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#080b12" />
+<title>2027 — The Unlocked Version</title>
+<style>
+:root {
+  --bg:#080b12; --panel:#111722; --text:#f5f3ed; --muted:#a6adba;
+  --gold:#d8b77a; --line:rgba(255,255,255,.13); --red:#ff5b57;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:20px 5vw;backdrop-filter:blur(16px);background:linear-gradient(180deg,rgba(8,11,18,.85),transparent)}
+.brand{font-size:11px;letter-spacing:.22em;font-weight:700}.brand span{color:var(--gold)}
+.nav a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero{min-height:100vh;display:grid;place-items:center;position:relative;padding:100px 6vw 70px;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#17253a 0%,#0b101a 42%,#080b12 75%)}
+.hero:after{content:"";position:absolute;width:70vw;height:70vw;border:1px solid rgba(216,183,122,.13);border-radius:50%;top:20%;left:15%;animation:orbit 35s linear infinite}
+.hero-inner{position:relative;z-index:2;text-align:center;max-width:1000px}
+.eyebrow{font-size:11px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-size:clamp(64px,15vw,190px);line-height:.82;letter-spacing:-.09em;margin:0;font-weight:800;background:linear-gradient(180deg,#fff 20%,#b8c1ce 75%,#7d8797);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;color:var(--gold);display:block;font-size:.42em;letter-spacing:.03em;margin-top:18px}
+.hero-tag{font-family:Georgia,serif;font-style:italic;font-size:clamp(18px,3vw,29px);color:#d7dbe1;margin:34px 0 18px}
+.hero-note{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;color:var(--muted);display:flex;gap:12px;align-items:center}
+.scroll:before{content:"";height:1px;width:30px;background:var(--gold)}
+.section{padding:100px 6vw;max-width:1500px;margin:auto}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:35px}
+.section-head h2{font-size:clamp(34px,6vw,72px);letter-spacing:-.06em;margin:0;line-height:1}
+.section-head p{max-width:350px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{position:relative;min-height:370px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#141b27;isolation:isolate;cursor:pointer;transition:transform .5s,border-color .5s}
+.card:nth-child(1){grid-column:span 7;min-height:470px}.card:nth-child(2){grid-column:span 5;min-height:470px}.card:nth-child(3){grid-column:span 5}.card:nth-child(4){grid-column:span 7}.card:nth-child(5){grid-column:span 12;min-height:330px}
+.card:hover{transform:translateY(-5px);border-color:rgba(216,183,122,.6)}
+.card-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1s,filter .7s;filter:brightness(.72) saturate(.82)}
+.card:hover .card-bg{transform:scale(1.06);filter:brightness(.9) saturate(1)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,8,13,.95),rgba(5,8,13,.12) 65%,rgba(5,8,13,.15));z-index:0}
+.card-content{position:absolute;z-index:1;bottom:0;left:0;right:0;padding:28px}
+.number{font-size:10px;letter-spacing:.25em;color:var(--gold);margin-bottom:12px}
+.card h3{font-size:clamp(24px,3.4vw,43px);letter-spacing:-.04em;margin:0 0 10px}
+.card p{max-width:500px;color:#d2d5dc;font-size:13px;line-height:1.65;margin:0;opacity:.88}
+.open{margin-top:20px;display:inline-flex;align-items:center;gap:12px;font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold)}
+.open span{display:inline-grid;place-items:center;border:1px solid rgba(216,183,122,.5);border-radius:50%;width:25px;height:25px;transition:transform .3s}
+.card:hover .open span{transform:rotate(45deg)}
+.manifesto{padding:120px 6vw;text-align:center;background:linear-gradient(180deg,#080b12,#101827,#080b12)}
+.manifesto .tiny{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:10px}
+.manifesto blockquote{max-width:950px;margin:30px auto;font-size:clamp(30px,6.5vw,78px);line-height:1.1;letter-spacing:-.05em}
+.manifesto blockquote strong{color:var(--gold);font-weight:500}
+.manifesto p{font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.footer{padding:28px 6vw;display:flex;justify-content:space-between;border-top:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(3,5,9,.82);backdrop-filter:blur(12px)}
+.modal.show{display:grid;animation:fade .25s}
+.modal-box{width:min(700px,100%);position:relative;background:#111824;border:1px solid rgba(216,183,122,.35);padding:clamp(28px,6vw,60px);box-shadow:0 30px 100px #000}
+.close{position:absolute;top:18px;right:20px;border:1px solid var(--line);background:none;color:white;width:35px;height:35px;cursor:pointer;font-size:18px}
+.modal-kicker{color:var(--gold);font-size:10px;letter-spacing:.25em;text-transform:uppercase}
+.modal h2{font-size:clamp(32px,7vw,60px);letter-spacing:-.06em;line-height:1;margin:18px 0}
+.modal p{color:#c2c8d1;line-height:1.8;font-size:14px}
+.modal .scene{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-family:Georgia,serif;font-style:italic;font-size:20px;color:#f2e6d0}
+.progress{margin-top:28px;display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.progress-bar{height:2px;background:#283140;flex:1}.progress-bar i{display:block;width:68%;height:100%;background:var(--gold)}
+@keyframes orbit{to{transform:rotate(360deg)}}@keyframes fade{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:720px){.nav{padding:17px 5vw}.nav a{font-size:9px}.section{padding:70px 5vw}.section-head{display:block}.section-head p{margin-top:20px}.grid{display:block}.card,.card:nth-child(n){min-height:380px;margin-bottom:14px}.card:nth-child(5){min-height:330px}.hero h1{font-size:clamp(62px,22vw,120px)}.footer{gap:20px;flex-direction:column}.manifesto{padding:90px 6vw}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="brand">VISION / <span>2027</span></div><a href="#visions">Explore the life I'm building ↗</a></nav>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">A new chapter · A new point of view</div>
+    <h1>2027<em>THE UNLOCKED VERSION</em></h1>
+    <div class="hero-tag">A career I love. A life I enjoy. A world I explore.</div>
+    <div class="hero-note">Not just a year to get through. A life to step into.</div>
+  </div>
+  <div class="scroll">SCROLL TO EXPLORE</div>
+</header>
+<section class="section reveal" id="visions">
+  <div class="section-head">
+    <h2>Make it<br><span style="color:var(--gold)">real.</span></h2>
+    <p>Five visions. One life that feels more like yours. Tap a scene to step into the future you’re creating.</p>
+  </div>
+  <div class="grid">
+    <article class="card" data-theme="Travel & Adventure" data-kicker="01 / EXPLORE MORE" data-title="Somewhere new. Fully alive." data-copy="Collect experiences, not just places. Take the scenic route, say yes to the unfamiliar, and let the world surprise you." data-scene="I’m standing in a place I once only saved to my travel list—taking it all in, with nowhere else I need to be.">
+      <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85')"></div>
+      <div class="card-content"><div class="number">01 — EXPLORE MORE</div><h3>Travel & Adventure</h3><p>More horizons. More stories. More moments that make life feel huge.</p><div class="open">Step into this vision <span>↗</span></div></div>
+    </article>
+    <article class="card" data-theme="Peace of Mind" data-kicker="02 / FIND YOUR QUIET" data-title="Success, without the noise." data-copy="Build a life where calm is part of the achievement. Protect your time, slow down when you need to, and enjoy the present." data-scene="It’s a quiet morning. Coffee, sunlight, no urgent worries. I feel good about where I am—and excited about what’s next.">
+      <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85')"></div>
+      <div class="card-content"><div class="number">02 — FIND YOUR QUIET</div><h3>Peace of Mind</h3><p>More balance. Less pressure. Room to breathe and be present.</p><div class="open">Step into this vision <span>↗</span></div></div>
+    </article>
+    <article class="card" data-theme="Career & Financial Independence" data-kicker="03 / LEVEL UP" data-title="Work that feels worth it." data-copy="Find a better-paying role that genuinely interests you. Grow your skills, trust your abilities, and create the financial freedom to make your own choices." data-scene="I log off after a rewarding day at a job I enjoy. My salary gives me stability, my work gives me purpose, and my future feels open.">
+      <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85')"></div>
+      <div class="card-content"><div class="number">03 — LEVEL UP</div><h3>Career & Freedom</h3><p>A role I enjoy. Better pay. The confidence of standing on my own feet.</p><div class="open">Step into this vision <span>↗</span></div></div>
+    </article>
+    <article class="card" data-theme="Lifestyle & Freedom" data-kicker="04 / LIVE WELL" data-title="A life beyond the laptop." data-copy="Make room for the good stuff. Comfortable living, time for yourself, and a career that supports the life you want to lead." data-scene="Friday evening. Work is done, the weekend is mine, and I’m booking the next adventure without feeling guilty or stretched thin.">
+      <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1600216967595-2d4d2d6c2a5e?auto=format&fit=crop&w=1400&q=85')"></div>
+      <div class="card-content"><div class="number">04 — LIVE WELL</div><h3>Lifestyle & Freedom</h3><p>Comfort, flexibility, and time to enjoy the life I’m working for.</p><div class="open">Step into this vision <span>↗</span></div></div>
+    </article>
+    <article class="card" data-theme="Solo Exploration & Independence" data-kicker="05 / TRUST YOURSELF" data-title="One ticket. My own story." data-copy="Take that international solo trip. Navigate a new city, meet the world on your own terms, and discover just how capable you are." data-scene="I step out into a beautiful foreign city with my passport in my bag and a full day ahead. I’m on my own—and I’ve never felt more free.">
+      <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1498036882173-b41c28a8ba34?auto=format&fit=crop&w=1800&q=85')"></div>
+      <div class="card-content"><div class="number">05 — TRUST YOURSELF</div><h3>My First Solo Trip</h3><p>A new country, my own pace, and a memory that belongs to me.</p><div class="open">Step into this vision <span>↗</span></div></div>
+    </article>
+  </div>
+</section>
+<section class="manifesto reveal">
+  <div class="tiny">My 2027 reminder</div>
+  <blockquote>“I’m not waiting for my life to begin.<br><strong>I’m building it, one choice at a time.</strong>”</blockquote>
+  <p>THE FUTURE ISN’T A PLACE. IT’S A DIRECTION.</p>
+</section>
+<footer class="footer"><span>2027 — The Unlocked Version</span><span>Dream clearly. Move boldly. Live fully.</span></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box"><button class="close" id="close" aria-label="Close">×</button><div class="modal-kicker" id="modalKicker"></div><h2 id="modalTitle"></h2><p id="modalCopy"></p><div class="scene" id="modalScene"></div><div class="progress"><span>Vision in motion</span><div class="progress-bar"><i></i></div><span>2027</span></div></div>
+</div>
+<script>
+const modal=document.getElementById('modal');
+const close=()=>modal.classList.remove('show');
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    document.getElementById('modalKicker').textContent=card.dataset.kicker;
+    document.getElementById('modalTitle').textContent=card.dataset.title;
+    document.getElementById('modalCopy').textContent=card.dataset.copy;
+    document.getElementById('modalScene').textContent=card.dataset.scene;
+    modal.classList.add('show');
+  });
+});
+document.getElementById('close').addEventListener('click',close);
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
